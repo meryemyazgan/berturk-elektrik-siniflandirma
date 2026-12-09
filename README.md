@@ -1,6 +1,9 @@
 # BERTürk Tabanlı Türkçe Elektrik Ürünlerinin Otomatik Sınıflandırılması
 
-Türkçe e-ticaret platformlarından toplanan elektrik/elektroteknik ürün adlarının BERTürk (`dbmdz/bert-base-turkish-cased`) fine-tuning yöntemiyle otomatik kategorize edilmesi üzerine yürütülen bitirme çalışması.
+[![IEEE Xplore](https://img.shields.io/badge/IEEE%20Xplore-11768857-00629B)](https://ieeexplore.ieee.org/document/11768857)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model-FFD21E)](https://huggingface.co/meryyzgn/berturk-elektrik-siniflandirma)
+
+Türkçe e-ticaret platformlarından toplanan elektrik/elektroteknik ürün adlarının BERTürk (`dbmdz/bert-base-turkish-cased`) fine-tuning yöntemiyle otomatik kategorize edilmesi üzerine yürütülen çalışma. Karadeniz Teknik Üniversitesi'nde bitirme çalışması olarak başlamış, ICAIRA 2026 bildirisi olarak [IEEE Xplore'da yayımlanmıştır](https://ieeexplore.ieee.org/document/11768857).
 
 Bu repo, ilgili akademik makalenin **veri ve kod erişilebilirliği** beyanı kapsamında paylaşılmaktadır.
 
@@ -101,4 +104,18 @@ uvicorn api:app --reload
 
 ## Atıf
 
-> Yazğan, M. (2026). BERTürk Tabanlı Türkçe Elektrik Ürünlerinin Otomatik Sınıflandırılması. Karadeniz Teknik Üniversitesi, Yazılım Mühendisliği Bölümü, Bitirme Çalışması.
+Bu çalışmayı kullanırsanız lütfen aşağıdaki şekilde atıf verin:
+
+> M. Yazğan and S. Aras, "A Fine-Tuned BERTurk System for Automatic Classification of Turkish Electrical Product Titles in E-Commerce," 2026 International Conference on Artificial Intelligence Research and Application (ICAIRA), Istanbul, Turkiye, 2026, pp. 172-177, doi: 10.1109/ICAIRA72375.2026.11768857.
+
+```bibtex
+@inproceedings{yazgan2026berturk,
+  author    = {Yazğan, M. and Aras, S.},
+  title     = {A Fine-Tuned {BERTurk} System for Automatic Classification of {Turkish} Electrical Product Titles in E-Commerce},
+  booktitle = {2026 International Conference on Artificial Intelligence Research and Application (ICAIRA)},
+  address   = {Istanbul, Turkiye},
+  year      = {2026},
+  pages     = {172--177},
+  doi       = {10.1109/ICAIRA72375.2026.11768857}
+}
+```
