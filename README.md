@@ -9,7 +9,7 @@ Bu repo, ilgili akademik makalenin **veri ve kod erişilebilirliği** beyanı ka
 
 ## Proje Özeti
 
-- **Veri**: 4 e-ticaret platformundan web scraping ile toplanan 11.160 ürün, 20 kategori
+- **Veri**: 4 e-ticaret platformundan web scraping ile toplanan 11.160 ürün, 20 kategori (makaledeki deneylerde tek örnekli Halojen Ampul kategorisi çıkarılmış, 11.159 ürün ve 19 kategori kullanılmıştır)
 - **Model**: `dbmdz/bert-base-turkish-cased` fine-tuning, %92,5 test doğruluğu
 - **Servis**: FastAPI REST API ile gerçek zamanlı kategori tahmini
 
