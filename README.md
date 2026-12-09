@@ -10,7 +10,8 @@ Bu repo, ilgili akademik makalenin **veri ve kod erişilebilirliği** beyanı ka
 ## Proje Özeti
 
 - **Veri**: 4 e-ticaret platformundan web scraping ile toplanan 11.160 ürün, 20 kategori (makaledeki deneylerde tek örnekli Halojen Ampul kategorisi çıkarılmış, 11.159 ürün ve 19 kategori kullanılmıştır)
-- **Model**: `dbmdz/bert-base-turkish-cased` fine-tuning, %92,5 test doğruluğu
+- **Model**: `dbmdz/bert-base-turkish-cased` fine-tuning, %92,26 ± 0,64 test doğruluğu ve %91,22 ± 2,03 macro F1 (5 seed ortalaması)
+- **Karşılaştırma**: Karakter n-gram + Linear SVM %92,84 ± 0,38 doğruluk elde etmiştir; BERTürk ile fark istatistiksel olarak anlamlı değildir
 - **Servis**: FastAPI REST API ile gerçek zamanlı kategori tahmini
 
 ## Eğitilmiş Model
@@ -48,16 +49,19 @@ Kategori isimlerine ulaşmak için `kategori_index.json` dosyasını kullanın.
 | `scraper2.py` | e-dundar.com veri toplama betiği (site taksonomisi tabanlı) |
 | `scraper3.py` | trendyol.com veri toplama betiği (arama sorgusu tabanlı) |
 | `scraper4.py` | amazon.com.tr veri toplama betiği (arama sorgusu tabanlı) |
-| `01_ham_veri_okuma.py` | Ham veri (Excel) okuma |
-| `02_regex_oznitelik_cikarimi.py` | Regex tabanlı teknik öznitelik çıkarımı |
-| `03_etiketleme_json.py` | Etiketleme ve `etiketli_veri.json` oluşturma |
+| `01_ham_veri_okuma.py.py` | Ham veri (Excel) okuma |
+| `02_regex_oznitelik_cikarimi.py.py` | Regex tabanlı teknik öznitelik çıkarımı |
+| `03_etiketleme_json.py.py` | Etiketleme ve `etiketli_veri.json` oluşturma |
 | `veri_birlestir.py` | Tüm kaynakların birleştirilmesi ve tekilleştirme |
-| `04_model_egitimi.py` | BERTürk fine-tuning, classification report, confusion matrix |
+| `04_model_egitimi.py.py` | BERTürk fine-tuning, classification report, confusion matrix |
 | `kontrol.py` | Kategori-indeks eşleşmesinin kontrolü |
 | `yanlis.py` | Yanlış sınıflandırılan ürünlerin incelenmesi |
 | `api.py` | FastAPI REST servisi (`/predict` endpoint) |
 | `test_api.py` | API test betiği |
 | `rapor.py` | Sonuç raporlama yardımcı betiği |
+| `deney.py` | Çoklu seed ile BERTürk ve klasik model karşılaştırması |
+| `ayar.py`, `ayar2.py` | Hiperparametre araması |
+| `final.py` | Seçilen yapılandırmaların 5 seed ile son koşusu |
 | `etiketli_veri.json` | Tam etiketli veri seti (11.160 ürün, 20 kategori) |
 
 ## Kurulum
@@ -80,15 +84,15 @@ python scraper4.py
 
 ### 2. Veri ön işleme
 ```bash
-python 01_ham_veri_okuma.py
-python 02_regex_oznitelik_cikarimi.py
-python 03_etiketleme_json.py
+python 01_ham_veri_okuma.py.py
+python 02_regex_oznitelik_cikarimi.py.py
+python 03_etiketleme_json.py.py
 python veri_birlestir.py
 ```
 
 ### 3. Model eğitimi
 ```bash
-python 04_model_egitimi.py
+python 04_model_egitimi.py.py
 ```
 
 ### 4. API servisini başlatma
